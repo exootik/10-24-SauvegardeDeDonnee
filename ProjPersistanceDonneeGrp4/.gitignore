@@ -1,0 +1,90 @@
+# Unity standard (base — garde le template officiel si tu veux plus complet)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Keep asset meta files
+!/[Aa]ssets/**/*.meta
+
+# IDE / editor
+/.vs/
+/.vscode/
+/.idea/
+*.sln
+*.csproj
+*.unityproj
+*.user
+*.userprefs
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# Gradle cache
+/.gradle/
+
+# FMOD (if present)
+fmod.log
+fmod_editor.log
+
+# --- External Dependency Manager / resolver generated repos (ignore generated repos) ---
+/Assets/GeneratedLocalRepo/
+/Assets/ExternalDependencyManager/**/GeneratedLocalRepo/
+/Assets/Plugins/Android/m2repository/
+/Assets/**/m2repository/
+/Assets/ExternalDependencyManager/Editor/Temp/
+/Assets/ExternalDependencyManager/Editor/PlayServicesResolver/TemporaryCache/
+
+# --- Firebase SDK & plugin files (DO NOT push SDK) ---
+# Ignore typical SDK folders and plugin artifacts referencing Firebase.
+# This prevents commit du SDK Firebase et des binaires fournis.
+# Patterns are permissive — si tu as d'autres plugins contenant "Firebase" ajuste si besoin.
+
+# Folders named Firebase (Assets/Firebase, Assets/Firebase-*, etc.)
+/Assets/[Ff]irebase*/
+/Assets/**/[Ff]irebase*/
+
+# Plugins containing Firebase in path/name
+/Assets/Plugins/**/[Ff]irebase*/
+/Assets/Plugins/[Ff]irebase*/
+/Assets/**/[Ff]irebase*.*
+/Assets/**/*[Ff]irebase*.*
+
+# Native/binary artifacts often provided by SDKs (ignore these when coming from Firebase)
+# (be prudent : ceci ignore tous .aar/.so/.dll under Assets — si tu veux garder d'autres native libs, modifie)
+Assets/**/*.aar
+Assets/**/*.so
+Assets/**/*.dll
+
+# Unity package files (if you imported the SDK as .unitypackage, don't commit them)
+*.unitypackage
+
+# Firebase client config — do not commit real credentials/config in public repo
+/Assets/google-services.json
+/google-services.json
+/Assets/GoogleService-Info.plist
+/GoogleService-Info.plist
+
+# Keep sample config files (add these to repo to help devs)
+# (DON'T ignore files named *.sample.* — they are helpful)
+!google-services.sample.json
+!GoogleService-Info.sample.plist
+
+# Firebase debug / caches (optional)
+.firebase/
+firebase-debug.log
+
+# Misc
+*.log
